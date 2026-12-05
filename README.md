@@ -57,8 +57,9 @@ Figures are written to `figures/` and LaTeX tables to `tables/`, under the file 
 | Figure | Script / Notebook | Output file |
 |--------|-------------------|-------------|
 | Fig 1 | `01_empirical/carbon_tax_histograms.ipynb` | `figures/carbon_tax_fig1_combined.pdf` |
-| Fig 2 (left) | `02_network_illustrations/create_cartoon.ipynb` | `figures/figure_1_cartoon.pdf` |
-| Fig 2 (right) | `02_network_illustrations/create_misperception_example.ipynb` | `figures/figure_1_example.pdf` |
+| Fig 2 (panels A–D) | `02_network_illustrations/create_cartoon.ipynb` | `figures/figure_1_cartoon.pdf` |
+| Fig 2 (panel E) | `02_network_illustrations/create_misperception_example.ipynb` | `figures/figure_1_example.pdf` |
+| Fig 2 (assembled) | compile `figures/figure_1_combined.tex` | `figures/figure_1_combined.pdf` |
 | Fig 3 | `03_analytical/make_figure_main.ipynb` | `figures/figure_2.pdf` |
 | Fig 4 (panel A) | `05_bayesian_simulations/make_scurve_figure.ipynb` | `figures/rescale_bayes_variants.pdf` |
 | Fig 4 (panel B) | `05_bayesian_simulations/make_histogram_panel.ipynb` | `figures/figure_histogram_example_grouped_bayes_narcTrue.pdf` |
@@ -85,7 +86,7 @@ Figures are written to `figures/` and LaTeX tables to `tables/`, under the file 
 
 To compile the assembled figures, run `pdflatex` from inside `figures/`:
 ```bash
-cd figures && pdflatex combine_bayesian_fig_narcTrue.tex && pdflatex combine_swap_fig_narcTrue.tex
+cd figures && pdflatex figure_1_combined.tex && pdflatex combine_bayesian_fig_narcTrue.tex && pdflatex combine_swap_fig_narcTrue.tex
 ```
 
 ## Repository structure

@@ -4,12 +4,13 @@
 \documentclass[border=0pt]{standalone}
 \usepackage{graphicx}
 
-\newlength{\figheight}
-\setlength{\figheight}{5.5cm}
+% Both panels are drawn at 3.42 x 3.0 in with 10 pt text and placed at one common scale,
+% so their fonts print at the same size.
+\newcommand{\panelscale}{0.84}
 
 \begin{document}
 \begin{tabular}{@{}l@{\hspace{8pt}}l@{}}
-  \includegraphics[height=\figheight]{single_panel_high_homophily_without_legend_narcTrue.pdf} &
-  \includegraphics[height=\figheight]{figure_histogram_example_grouped_swap_narcTrue.pdf}
+  \includegraphics[scale=\panelscale]{single_panel_high_homophily_without_legend_narcTrue.pdf} &
+  \includegraphics[scale=\panelscale]{figure_histogram_example_grouped_swap_narcTrue.pdf}
 \end{tabular}
 \end{document}

@@ -201,14 +201,7 @@ def make_diagram(model, data, out_path):
              '0  already in empirical range',
              va='center', ha='left', fontsize=5.0, color=MYBLACK)
 
-    # ── Suptitle ──────────────────────────────────────────────────────────────
-    model_name = ('preferential attachment networks' if model == 'pa'
-                  else 'degree-matched stochastic block networks')
-    fig.text(0.5, 0.955,
-             r'Minimum broadcast attention share $\lambda^*$ to reach the empirical misperception range'
-             f'\non {model_name}',
-             ha='center', va='center', fontsize=TITLE_SIZE, color=MYBLACK, linespacing=1.3)
-
+    # No figure title: the caption's bold first sentence names the figure.
     plt.savefig(out_path, format='pdf', bbox_inches='tight')
     plt.close()
     print(f'Saved {out_path}')

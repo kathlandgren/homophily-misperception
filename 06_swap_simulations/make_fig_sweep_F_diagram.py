@@ -163,9 +163,6 @@ cax.text(SYM_X, by+bh*0.70, '—  never reaches empirical range',
 cax.text(SYM_X, by+bh*0.30, '×  always above empirical range',
     va='center', ha='left', fontsize=5.0, color='#555555')
 
-fig.text(0.5, 0.955,
-    'Minimum swap percentage to reach the empirical misperception range\non preferential attachment networks',
-    ha='center', va='center', fontsize=TITLE_SIZE, color=MYBLACK, linespacing=1.3)
-
+# No figure title: the caption's bold first sentence names the figure.
 plt.savefig(OUT_PATH, bbox_inches='tight')
 print(f'Saved {OUT_PATH}')

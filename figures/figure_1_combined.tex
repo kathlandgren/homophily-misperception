@@ -1,0 +1,10 @@
+% figure_1_combined.tex: main-text Fig 2 as a single file (panels A-D: figure_1_cartoon.pdf; panel E: figure_1_example.pdf).
+% Reproduces the manuscript layout: textwidth 6.5in, cartoon at 0.5\linewidth, example at 0.4\linewidth raised 0.5cm.
+% Compile with pdflatex from inside figures/.
+\documentclass[10pt,border=0pt]{standalone}
+\usepackage{graphicx}
+\newlength{\figlw}
+\setlength{\figlw}{6.5in}
+\begin{document}
+\includegraphics[width=0.5\figlw]{figure_1_cartoon.pdf} \raisebox{0.5cm}{\includegraphics[width=0.4\figlw]{figure_1_example.pdf}}
+\end{document}

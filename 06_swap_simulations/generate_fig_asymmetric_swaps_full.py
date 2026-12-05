@@ -8,7 +8,7 @@ main-text condition). Row 2: h_oo > h_ss. Row 3: h_ss > h_oo. The empty third sl
 Light shading: beta_overall in the empirical band. Dark shading: joint window (in band AND
 beta_o > beta_s), computed with quantify_ordering_window.analyse so it matches the SI table.
 Panel titles 'A. h_ss=..., h_oo=...' (regular weight, centered, as in src/plot_style.py).
-Uses m=5, f_s=2/3, N=1000.
+Uses m=10 (the main-text density), f_s=2/3, N=1000.
 
 Data required: 06_swap_simulations/output/ (submit_sweep_F.sh).
 
@@ -41,7 +41,7 @@ OUT_PATH   = str(here() / 'figures' / 'figure_asymmetric_swaps_full.pdf')
 analyse = _load("quantify_ordering_window", "06_swap_simulations/quantify_ordering_window.py").analyse
 
 # ── Parameters ────────────────────────────────────────────────────────────
-M_VAL            = 5
+M_VAL            = 10
 FS_VAL           = 0.6667
 FS_STR           = '0.6667'
 N                = 1000

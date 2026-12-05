@@ -72,7 +72,7 @@ def grid_figure(data, rows, row_title, title, out_path):
     """rows: values of the row parameter; row_title(rv) -> row title text; columns = delta."""
     S.apply_rc()
     vmax = max(np.abs(v[2]).max() for v in data.values())
-    fig, axes, cax = S.heatmap_grid(len(rows), len(DELTAS), suptitle=True, row_titles=True, sup_lines=2)
+    fig, axes, cax = S.heatmap_grid(len(rows), len(DELTAS), row_titles=True)
     im_last = None
     for r, rv in enumerate(rows):
         S.row_title(fig, axes[r], row_title(rv))
@@ -89,7 +89,6 @@ def grid_figure(data, rows, row_title, title, out_path):
             cz = ax.contour(X, Y, mis, levels=[0], colors=[MYBLACK], linewidths=0.8, linestyles='dotted')
             ax.clabel(cz, inline=True, fmt='%.2f', fontsize=S.ANNOT, colors=[MYBLACK])
     S.colorbar(fig, im_last, cax, r'Overall misperception $\beta_{\mathrm{overall}}$')
-    S.suptitle(fig, title, axes)
     S.save(fig, out_path)
 
 

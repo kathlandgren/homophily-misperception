@@ -243,7 +243,7 @@ def si_figures(N):
     dmax = max(np.nanmax(np.abs(p[1]['beta_overall'] - p[0]['beta_overall'])) for p in avail)
 
     # comparison: rows = formulation, cols = m
-    fig, axes, cax = S.heatmap_grid(2, 3, suptitle=True, row_titles=True, sup_lines=2)
+    fig, axes, cax = S.heatmap_grid(2, 3, row_titles=True)
     im = None
     for r, lab in enumerate(('Agents average over neighbors only',
                              "Agents include their own opinion")):
@@ -265,12 +265,10 @@ def si_figures(N):
             ax.clabel(cb_, fmt='%.2f', fontsize=S.ANNOT)
     if im is not None:
         S.colorbar(fig, im, cax, r'Overall misperception $\beta_{\mathrm{overall}}$')
-    S.suptitle(fig, "The effect of including the agents' own opinion in their estimate\n"
-                    "on preferential attachment networks", axes)
     S.save(fig, OUT_FIG / f'fig_si_narcissistic_comparison{sfx}.pdf')
 
     # |Δ|
-    fig, axes, cax = S.heatmap_grid(1, 3, suptitle=True, sup_lines=2)
+    fig, axes, cax = S.heatmap_grid(1, 3)
     im = None
     for c, m in enumerate(ms):
         ax = axes[0, c]
@@ -284,8 +282,6 @@ def si_figures(N):
                        aspect='equal')
     if im is not None:
         S.colorbar(fig, im, cax, r'Absolute change in overall misperception $|\Delta\beta_{\mathrm{overall}}|$')
-    S.suptitle(fig, "Change in overall misperception from including the agents' own opinion\n"
-                    "on preferential attachment networks", axes)
     S.save(fig, OUT_FIG / f'fig_si_narcissistic_diff{sfx}.pdf')
 
 

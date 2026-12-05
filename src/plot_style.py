@@ -2,7 +2,8 @@
 
 Rules:
   * no bold anywhere; panel titles "A. Title", centered, regular weight
-  * suptitle: what is shown and on which model, no parameter values
+  * no figure title inside the image: the caption's bold first sentence names the figure
+    (npj Complexity technical check); suptitle() is kept for exploratory plots only
   * panel/row titles show only what varies
   * heatmap panels have the same physical size on the page as main Fig 3
     (1.478 in native panel in a figure placed so that 6.46 in -> 0.67\\linewidth)
@@ -10,10 +11,9 @@ Rules:
 Usage:
     S = _load("plot_style", "src/plot_style.py")   # importlib helper, see any make_*.py
     S.apply_rc()
-    fig, axes, cax = S.heatmap_grid(nrows, ncols, suptitle=True, row_titles=True)
+    fig, axes, cax = S.heatmap_grid(nrows, ncols, row_titles=True)
     S.panel_title(axes[0, 0], 'A', r'Overall misperception $\\beta_{\\mathrm{overall}}$')
     S.row_title(fig, axes[0], 'Supporter fraction $f_s=0.50$')
-    S.suptitle(fig, 'Misperception on ...')
     S.save(fig, path)          # tight bbox; prints suggested \\includegraphics width
 """
 
@@ -62,7 +62,7 @@ def apply_rc():
     plt.rc('savefig', dpi=300)
 
 
-def heatmap_grid(nrows, ncols, suptitle=True, row_titles=False, cbar=True,
+def heatmap_grid(nrows, ncols, suptitle=False, row_titles=False, cbar=True,
                  panel=PANEL, hgap=HGAP, below=BELOW_PANEL, sup_lines=1):
     """Figure with square panels at absolute positions. Returns fig, axes (2-D), cax."""
     row_h = (ROW_BLOCK if row_titles else 0) + ABOVE_PANEL + panel + below

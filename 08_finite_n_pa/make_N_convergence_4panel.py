@@ -123,7 +123,7 @@ def make(sweep):
 
     vmax = max(np.nanmax(np.abs(p[3])) for p in panels[:-1]) if len(panels) > 1 else np.nanmax(np.abs(mf))
     S.apply_rc()
-    fig, axes, cax = S.heatmap_grid(1, len(panels), suptitle=True)
+    fig, axes, cax = S.heatmap_grid(1, len(panels))
     im_ref = None
     for k, (lab, xv, yv, arr, is_mf) in enumerate(panels):
         ax = axes[0, k]
@@ -140,7 +140,6 @@ def make(sweep):
                 sp.set_linewidth(2.0)
 
     S.colorbar(fig, im_ref, cax, r'Overall misperception $\beta_{\mathrm{overall}}$')
-    S.suptitle(fig, cfg['title'], axes)
     S.save(fig, cfg['out'])
 
 

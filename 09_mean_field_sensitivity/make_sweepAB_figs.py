@@ -71,7 +71,7 @@ def zero_contour(ax, X, Y, arr):
 def fs_grid(get, fs_values, xkey, ykey, xlabel, ylabel, title, out):
     """3x3: rows = f_s, cols = overall / supporters / opponents (S7, S8)."""
     vmax = max(float(np.nanmax(np.abs(get(fs)[k]))) for fs in fs_values for k in COL_KEYS)
-    fig, axes, cax = S.heatmap_grid(3, 3, suptitle=True, row_titles=True)
+    fig, axes, cax = S.heatmap_grid(3, 3, row_titles=True)
     im = None
     for r, fs in enumerate(fs_values):
         d = get(fs)
@@ -85,7 +85,6 @@ def fs_grid(get, fs_values, xkey, ykey, xlabel, ylabel, title, out):
             S.style_heatmap(ax, xlabel=xlabel, ylabel=ylabel if c == 0 else None)
             S.panel_title(ax, 'ABCDEFGHI'[r * 3 + c], t)
     S.colorbar(fig, im, cax, r'Misperception $\beta$')
-    S.suptitle(fig, title, axes)
     S.save(fig, out)
 
 
@@ -94,7 +93,7 @@ def hout_row(data, out):
     fs, hs = 0.6667, [0.1, 0.3, 0.5, 0.7, 1.0]
     vmax = max(float(np.nanmax(np.abs(data[(h, fs)]['beta_overall']))) for h in hs)
     # five panels at full Fig 3 size would exceed \linewidth; shrink panels, keep font scale
-    fig, axes, cax = S.heatmap_grid(1, 5, suptitle=True, panel=1.29)
+    fig, axes, cax = S.heatmap_grid(1, 5, panel=1.29)
     im = None
     for c, h in enumerate(hs):
         d = data[(h, fs)]
@@ -108,8 +107,6 @@ def hout_row(data, out):
         S.style_heatmap(ax, xlabel=r'$H_{\mathrm{in}}^s$', ylabel=r'$H_{\mathrm{in}}^o$' if c == 0 else None)
         S.panel_title(ax, 'ABCDE'[c], rf'$H_{{\mathrm{{out}}}} = {h:.1f}$')
     S.colorbar(fig, im, cax, r'Overall misperception $\beta_{\mathrm{overall}}$')
-    S.suptitle(fig, 'Overall misperception on stochastic block networks '
-                    'across cross-group connection probabilities', axes)
     S.save(fig, out, panel_in=1.29)
 
 

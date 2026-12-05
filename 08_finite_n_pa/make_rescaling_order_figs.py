@@ -58,7 +58,7 @@ def make(sweep):
 
     # comparison: rows = metric, cols = rescaling variant
     vmax = max(np.abs(rec[v][k]).max() for v in VARIANTS for k in METRICS)
-    fig, axes, cax = S.heatmap_grid(3, 3, suptitle=True, row_titles=True, sup_lines=2)
+    fig, axes, cax = S.heatmap_grid(3, 3, row_titles=True)
     im = None
     for r, (k, rt) in enumerate(zip(METRICS, METRIC_TITLES)):
         S.row_title(fig, axes[r], rt)
@@ -73,13 +73,12 @@ def make(sweep):
             S.style_heatmap(ax, cfg['xl'], cfg['yl'] if c == 0 else None)
             S.panel_title(ax, 'ABCDEFGHI'[r * 3 + c], vt)
     S.colorbar(fig, im, cax, r'Misperception $\beta$')
-    S.suptitle(fig, f'Effect of the order of Bayesian rescaling on misperception\nin {cfg["model"]}', axes)
     S.save(fig, here() / 'figures' / f'fig_sweep_{sweep}_rescaling_comparison.pdf')
 
     # difference: per-agent minus group-mean
     diffs = [rec[VARIANTS[1]][k] - rec[VARIANTS[2]][k] for k in METRICS]
     vmax = max(np.abs(x).max() for x in diffs)
-    fig, axes, cax = S.heatmap_grid(1, 3, suptitle=True, sup_lines=2)
+    fig, axes, cax = S.heatmap_grid(1, 3)
     for c, (diff, t) in enumerate(zip(diffs, METRIC_TITLES)):
         ax = axes[0, c]
         im = ax.imshow(diff, extent=[0, 1, 0, 1], origin='lower', cmap=CMAP, vmin=-vmax, vmax=vmax,
@@ -87,8 +86,6 @@ def make(sweep):
         S.style_heatmap(ax, cfg['xl'], cfg['yl'] if c == 0 else None)
         S.panel_title(ax, 'ABC'[c], t)
     S.colorbar(fig, im, cax, r'Difference in misperception $\beta$ (per-agent minus group-mean rescaling)')
-    S.suptitle(fig, 'Difference in misperception between per-agent and group-mean Bayesian rescaling\n'
-                    f'in {cfg["model"]}', axes)
     S.save(fig, here() / 'figures' / f'fig_sweep_{sweep}_rescaling_diff.pdf')
 
 

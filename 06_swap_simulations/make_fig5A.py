@@ -73,7 +73,7 @@ def band_span(c):
 
 # ── panel ─────────────────────────────────────────────────────────────────────
 def draw_panel(c, out_path):
-    fig, ax = plt.subplots(1, 1, figsize=(3.42, 2.5), dpi=300)
+    fig, ax = plt.subplots(1, 1, figsize=(3.42, 3.0), dpi=300)   # same size as panel B, so both print at one scale
     for key, col in (('overall', 'grey'), ('o', COLORS[1]), ('s', COLORS[0])):
         ax.plot(c['x'], c[key], color=col, lw=2.6, solid_capstyle='round')
     lo, hi = band_span(c)
